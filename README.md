@@ -1,5 +1,7 @@
 # consumer
 
+[![test](https://github.com/heebin2/consumer/actions/workflows/test.yml/badge.svg)](https://github.com/heebin2/consumer/actions/workflows/test.yml)
+
 여러 Kafka 토픽을 **원하는 워커(goroutine) 수만큼** 병렬로 소비하는 Go 라이브러리이자, 그 사용 예시 프로그램이다.
 
 - **`pkg/`** — 다른 프로젝트에서 import 해서 쓰는 재사용 라이브러리
