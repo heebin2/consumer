@@ -1,0 +1,23 @@
+# 로컬에서 예제를 end-to-end 로 실행하기 위한 단일 노드 Kafka(KRaft 모드).
+#   docker compose up -d
+# 종료:
+#   docker compose down
+services:
+  kafka:
+    image: bitnami/kafka:3.7
+    container_name: consumer-example-kafka
+    ports:
+      - "9092:9092"
+    environment:
+      # KRaft (Zookeeper 불필요)
+      KAFKA_CFG_NODE_ID: "1"
+      KAFKA_CFG_PROCESS_ROLES: "broker,controller"
+      KAFKA_CFG_CONTROLLER_QUORUM_VOTERS: "1@kafka:9093"
+      KAFKA_CFG_LISTENERS: "PLAINTEXT://:9092,CONTROLLER://:9093"
+      KAFKA_CFG_ADVERTISED_LISTENERS: "PLAINTEXT://localhost:9092"
+      KAFKA_CFG_LISTENER_SECURITY_PROTOCOL_MAP: "CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT"
+      KAFKA_CFG_CONTROLLER_LISTENER_NAMES: "CONTROLLER"
+      # 예제 편의를 위해 토픽 자동 생성 활성화
+      KAFKA_CFG_AUTO_CREATE_TOPICS_ENABLE: "true"
+      KAFKA_CFG_NUM_PARTITIONS: "3"
+      ALLOW_PLAINTEXT_LISTENER: "yes"

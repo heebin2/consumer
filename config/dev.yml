@@ -1,0 +1,26 @@
+app:
+  name: consumer-example
+
+log:
+  level: info
+  json: true
+
+consumer:
+  brokers:
+    - kafka:9092
+  consumerGroup: consumer-example-group
+  offsetPolicy: latest
+  workers: 8
+  queueSize: 512
+  kafkaVersion: "2.1.1"
+
+producer:
+  brokers:
+    - kafka:9092
+  batchSize: 16
+  batchTime: 1s
+
+topics:
+  order: example.order
+  payment: example.payment
+  shipment: example.shipment

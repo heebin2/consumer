@@ -1,0 +1,30 @@
+app:
+  name: consumer-example
+
+log:
+  level: info
+  json: false
+
+# Kafka consumer 설정
+# workers: 메시지를 처리할 goroutine 개수(원하는 쓰레드 수). 0 이면 CPU 수만큼.
+consumer:
+  brokers:
+    - localhost:9092
+  consumerGroup: consumer-example-group
+  offsetPolicy: earliest
+  workers: 4
+  queueSize: 256
+  kafkaVersion: "2.1.1"
+
+# 테스트 메시지 발행용 producer 설정
+producer:
+  brokers:
+    - localhost:9092
+  batchSize: 10
+  batchTime: 1s
+
+# 소비할 토픽들
+topics:
+  order: example.order
+  payment: example.payment
+  shipment: example.shipment

@@ -1,0 +1,15 @@
+# 바이너리
+/bin/
+*.exe
+*.out
+
+# 로그
+*.log
+/logs/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
